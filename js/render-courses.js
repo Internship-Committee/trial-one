@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     return list.map((course, index) => {
       const rating = course.rating ? course.rating.toFixed(1) : "Not rated";
       const duration = formatCourseDuration(course.duration) || "Not listed";
-      const href = String(course.link || "").trim();
+      const href = normalizeExternalUrl(course.link);
       const wrapper = href ? "a" : "article";
       const linkAttributes = href
         ? `href="${escapeHtml(href)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(course.name)} course in a new tab"`

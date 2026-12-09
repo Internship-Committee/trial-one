@@ -37,6 +37,23 @@ function escapeHtml(str){
     .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 }
 
+// Data can come from a shared Google Sheet, so HTML escaping alone is not
+// enough for URLs: reject executable and other non-web schemes before they
+// are placed into href or src attributes.
+function normalizeExternalUrl(value){
+  let candidate = (value == null ? "" : String(value)).trim();
+  if (!candidate) return "";
+  if (/^www\./i.test(candidate)) candidate = `https://${candidate}`;
+
+  try{
+    const url = new URL(candidate);
+    if (!["http:", "https:"].includes(url.protocol) || !url.hostname || url.username || url.password) return "";
+    return url.href;
+  }catch(_){
+    return "";
+  }
+}
+
 function skeletonGrid(n){
   return Array.from({length:n}).map(()=>`<div class="skeleton-card"></div>`).join("");
 }

@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
     grid.innerHTML = items.map((r, index) => {
-      const href = String(r.link || "").trim();
+      const href = normalizeExternalUrl(r.link);
       const wrapper = href ? "a" : "article";
       const linkAttributes = href
         ? `href="${escapeHtml(href)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(r.name)} resource in a new tab"`

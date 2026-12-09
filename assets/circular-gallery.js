@@ -150,13 +150,17 @@
     inner.innerHTML =
       '<img class="gallery-card-photo" src="' + item.photoUrl + '" alt="' + item.photoAlt + '" ' +
       'style="object-position:' + item.photoPos + '" draggable="false" loading="lazy" ' +
-      "onerror=\"this.style.display='none'\">" +
+      ">" +
       '<span class="gallery-card-icon">' + item.icon + "</span>" +
       '<div class="gallery-card-body">' +
       "<h2>" + item.common + "</h2>" +
       "<em>" + item.binomial + "</em>" +
       (item.cta || "") +
       "</div>";
+
+    inner.querySelector(".gallery-card-photo").addEventListener("error", function () {
+      this.style.display = "none";
+    }, { once: true });
 
     card.appendChild(inner);
     ringEl.appendChild(card);

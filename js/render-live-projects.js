@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       ...p.selectionCriteria].join(" ").toLowerCase();
     const cardMarkup = p => {
       const logo = p.companyLogo
-        ? `<img class="lp-file-logo" src="${escapeHtml(p.companyLogo)}" alt="${escapeHtml(p.company)} logo" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">`
+        ? `<img class="lp-file-logo" src="${escapeHtml(p.companyLogo)}" alt="${escapeHtml(p.company)} logo" loading="lazy">`
         : "";
       return `
         <article class="lp-project-item">
@@ -43,6 +43,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       grid.innerHTML = matches.length
         ? matches.map(cardMarkup).join("")
         : `<div class="state-msg lp-empty-search">${query ? `No projects match “${escapeHtml(search.value.trim())}”. Try a company, role or location.` : "There are no projects in this status right now."}</div>`;
+      grid.querySelectorAll(".lp-file-logo").forEach(logo => {
+        logo.addEventListener("error", () => { logo.hidden = true; }, { once: true });
+      });
       grid.querySelectorAll(".lp-file-card").forEach(card => {
         card.addEventListener("pointermove", event => {
           const rect = card.getBoundingClientRect();

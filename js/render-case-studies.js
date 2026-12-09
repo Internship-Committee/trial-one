@@ -11,13 +11,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     grid.dataset.count = String(items.length);
     grid.innerHTML = items.map((c, index) => {
       const shape = items.length === 2 ? "square" : items.length === 1 || index % 2 === 1 ? "rectangle" : "square";
+      const href = normalizeExternalUrl(c.link);
+      const wrapper = href ? "a" : "article";
+      const linkAttributes = href
+        ? `href="${escapeHtml(href)}" target="_blank" rel="noopener" aria-label="Read ${escapeHtml(c.name)} case study by ${escapeHtml(c.author || "Unknown author")} in a new tab"`
+        : "";
       return `
-        <a class="course-path case-study-tile" data-shape="${shape}" href="${escapeHtml(c.link)}" target="_blank" rel="noopener" aria-label="Read ${escapeHtml(c.name)} case study by ${escapeHtml(c.author || "Unknown author")} in a new tab">
+        <${wrapper} class="course-path case-study-tile" data-shape="${shape}" ${linkAttributes}>
           <span class="course-path__eyebrow">Case study <span>·</span> ${String(index + 1).padStart(2, "0")}</span>
           <span class="course-path__title">${escapeHtml(c.name)}</span>
           <span class="course-path__detail">${escapeHtml(c.author || "Unknown author")}</span>
           <span class="course-path__arrow" aria-hidden="true">↗</span>
-        </a>
+        </${wrapper}>
       `;
     }).join("");
   }catch(err){

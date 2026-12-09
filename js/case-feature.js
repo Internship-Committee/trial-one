@@ -4,10 +4,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try{
     const feature = await ICData.getCaseFeature();
-    const postUrl = new URL(String(feature?.postLink || "").trim());
-    if (postUrl.protocol !== "https:" && postUrl.protocol !== "http:") return;
+    const postUrl = normalizeExternalUrl(feature?.postLink);
+    if (!postUrl) return;
 
-    post.href = postUrl.href;
+    post.href = postUrl;
     post.target = "_blank";
     post.rel = "noopener noreferrer";
     post.removeAttribute("aria-disabled");

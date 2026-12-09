@@ -115,7 +115,7 @@ const ICData = (() => {
       price:  pick(row, "Price", "price"),
       rating: parseFloat(pick(row, "Rating", "rating")) || null,
       duration: pick(row, "Duration", "Course Duration", "duration"),
-      link:   pick(row, "Course Link", "link", "url")
+      link:   normalizeExternalUrl(pick(row, "Course Link", "link", "url"))
     };
   }
 
@@ -123,7 +123,7 @@ const ICData = (() => {
     return {
       name:   pick(row, "Case Study Name", "name"),
       author: pick(row, "Author", "author"),
-      link:   pick(row, "Link", "link", "url")
+      link:   normalizeExternalUrl(pick(row, "Link", "link", "url"))
     };
   }
 
@@ -132,7 +132,7 @@ const ICData = (() => {
       name: pick(row, "Resource Name", "name"),
       description: pick(row, "Description", "description"),
       resourceType: pick(row, "Resource Type", "type", "resource type") || "Resource",
-      link: pick(row, "Link", "link", "url")
+      link: normalizeExternalUrl(pick(row, "Link", "link", "url"))
     };
   }
 
@@ -143,7 +143,7 @@ const ICData = (() => {
       institute: pick(row, "Institute", "organising institute", "institute"),
       format: pick(row, "Format", "Competition Format", "Competition Mode", "Mode", "Participation Mode", "Event Mode", "Delivery Mode"),
       deadline: resolveDeadline(pick(row, "Deadline", "deadline"), scrapedAt),
-      link: pick(row, "Link", "link", "url"),
+      link: normalizeExternalUrl(pick(row, "Link", "link", "url")),
       isTopPick: parseBoolean(pick(row, "IC Top Pick", "Top Pick", "Featured")),
       pickOrder: pick(row, "Pick Order", "Top Pick Order", "Featured Order"),
       pickNote: pick(row, "Pick Note", "IC Note", "Featured Note")
@@ -239,7 +239,7 @@ const ICData = (() => {
     return {
       id: pick(row, "ID", "id") || slugify(pick(row, "Company", "company") + "-" + pick(row, "Project/Role", "role")),
       company: pick(row, "Company", "company"),
-      companyLogo: pick(row, "Company Logo", "Company Logo URL", "Logo", "Logo URL", "company logo"),
+      companyLogo: normalizeExternalUrl(pick(row, "Company Logo", "Company Logo URL", "Logo", "Logo URL", "company logo")),
       stage: stage,
       stageLabel: LP_STAGES[stage],
       status: (pick(row, "Status", "status") || "Live"),
@@ -250,9 +250,9 @@ const ICData = (() => {
       selectedInterns: splitLines(pick(row, "Selected Interns", "Selected Intern Names")),
       location: pick(row, "Location", "location") || "Remote",
       duration: pick(row, "Project Duration", "duration"),
-      applyUrl: pick(row, "Apply URL", "apply link", "application link"),
+      applyUrl: normalizeExternalUrl(pick(row, "Apply URL", "apply link", "application link")),
       deadline: resolveDeadline(pick(row, "Deadline", "application deadline"), pick(row, "Scraped At", "scraped_at", "scrapedat")),
-      googleDocUrl: pick(row, "Google Doc URL", "google doc")
+      googleDocUrl: normalizeExternalUrl(pick(row, "Google Doc URL", "google doc"))
     };
   }
 

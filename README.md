@@ -263,37 +263,25 @@ frontend changes.
 
 ---
 
-## 5. Deploying to GitHub Pages
+## 5. Deploying the security trial to Cloudflare Pages
 
-1. **Create the repository.** On github.com, click **New repository**,
-   give it a name (e.g. `ic-portal`), and create it (public, so Pages can
-   serve it for free).
-2. **Upload the project.** Easiest path if you're new to Git:
-   - On the repository page, click **Add file → Upload files**.
-   - Drag in every file and folder from this project (keep the folder
-     structure — `css/`, `js/`, `data/`, `assets/` should stay as folders).
-   - Commit the upload.
-3. **Enable GitHub Pages.**
-   - Go to the repository's **Settings → Pages**.
-   - Under **Build and deployment → Source**, choose **Deploy from a
-     branch**.
-   - Under **Branch**, choose `main` and folder `/ (root)`, then **Save**.
-4. **Open the deployed site.** After a minute or two, the same Pages
-   settings screen will show a live URL, typically:
-   `https://<your-username>.github.io/<repo-name>/`
-5. **Updating the website later.** Edit a file locally (or directly on
-   GitHub via the pencil icon), commit the change — GitHub Pages
-   automatically rebuilds and republishes within about a minute. There's no
-   separate deploy step.
-6. **Custom domain (optional, later).** In the same **Settings → Pages**
-   screen, enter your domain under **Custom domain**, and add the DNS
-   records GitHub shows you at your domain registrar. GitHub issues a free
-   HTTPS certificate for it automatically.
+The `_headers` file is read by Cloudflare Pages. GitHub Pages ignores it,
+so use a separate Cloudflare Pages project to preview the security headers.
+Connect the existing `Internship-Committee/trial-one` GitHub repository,
+use the `main` branch, leave the build command blank, and set the build
+output directory to `/` (the repository root). Do not add
+`internshipcommittee.com` as a custom domain during the trial; Cloudflare
+will provide a separate `*.pages.dev` address. This leaves the live site's
+domain and DNS untouched.
 
-Everything in this project uses **relative paths** (`css/base.css`, not
-`/css/base.css`), so it works correctly whether the site lives at the root
-of a domain or under a GitHub Pages project path like
-`/ic-portal/`.
+The Content-Security-Policy is currently **Report-Only**: it records
+potential violations without blocking site features. Review the trial
+carefully before changing it to an enforcing policy. This is a static
+frontend; values bundled into its JavaScript and data files are public, and
+the browser-side display gate is not access control for private data.
+
+The site's paths are relative, so the pages and assets work from the
+Cloudflare Pages project URL as well as a root domain.
 
 ---
 

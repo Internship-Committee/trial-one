@@ -1,9 +1,14 @@
 /* ============================================================
    IC Portal — Live Projects access gate
    ------------------------------------------------------------
-   Restricts whichever page includes this script to signed-in
-   @iimrohtak.ac.in Google accounts. Paste your Firebase web
-   app's config below (same values used in the test site).
+   Shows a sign-in gate to @iimrohtak.ac.in Google accounts.
+   This is only a browser-side display gate, not access control:
+   page code and any public Google Sheet data can still be fetched
+   without signing in. Keep confidential data off GitHub Pages and
+   public sheets; real restrictions need an authenticated backend
+   with server-side authorization or Firebase Security Rules.
+   The Firebase web API key below is public client configuration,
+   not a password or server secret.
    No other page on the site loads this file, so nothing else
    is affected.
    ============================================================ */

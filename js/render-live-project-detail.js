@@ -138,11 +138,7 @@ function applyBtn(rawUrl){
 // text that isn't a link) is treated as "no link" rather than rendered as
 // a broken href.
 function normalizeUrl(value){
-  const v = (value || "").toString().trim();
-  if (!v) return "";
-  if (/^https?:\/\//i.test(v)) return v;
-  if (/^www\./i.test(v)) return `https://${v}`;
-  return "";
+  return normalizeExternalUrl(value);
 }
 
 function roleBlock(role){

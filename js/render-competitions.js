@@ -305,7 +305,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       ? `<div class="deadline-date-block${isTopPick ? " is-top-pick" : ""}" aria-hidden="true"><strong>${date.getDate()}</strong><span>${date.toLocaleDateString("en-IN", { month:"short" })}</span></div>`
       : `<div class="deadline-date-block is-undated${isTopPick ? " is-top-pick" : ""}" aria-hidden="true"><strong>—</strong><span>TBC</span></div>`;
     const dateCopy = date ? `<p class="deadline-exact">Due ${formatShortDate(date)}</p>` : `<p class="deadline-exact">Deadline not announced</p>`;
-    const href = String(item.link || "").trim();
+    const href = normalizeExternalUrl(item.link);
     const wrapper = href ? "a" : "article";
     const linkAttributes = href
       ? `href="${escapeHtml(href)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(item.name)} competition details in a new tab"`
